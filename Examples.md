@@ -68,7 +68,7 @@ Behaviours are referenced by the previously mentioned Flipper templates. For Fli
 			<function classname="example.fake.ExampleFunctionsContinued" />		
 		</functions>
 ```
-Similar to the behaviours Functions referenced in the Flipper templates should be specifically as well. Again the `modules/` folder is perfect for its jars.
+Similar to the behaviours Functions referenced in the Flipper templates should be specifically as well. It should implement the `ManagableFunction` interface. Again the `modules/` folder is perfect for its jars.
 ``` xml
 	</manager>
 
@@ -89,13 +89,14 @@ You are able to set some states in the information state (IS). If this value alr
 The [Intent Manager](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/IntentManager.java) converts spoken text into a user intent.
 
 In short (we are not too going to deep into the implementation of its functionality), it finds keywords in a sentence, and maps this to a user intent. (This intent is later used by another Manager decide on an agent response.)
-
-### Behaviour Generator
-
 ### GUI Manager 
-[Intent Manager](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/GuiManager.java)
-
+The [Gui Manager](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/GuiManager.java) creates a GUI that allows the user to type text and change emotions using sliders. It instantiates a [GUI](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/gui/) using a Singleton pattern. This allows the Behaviour Generator to retrieve the same GUI and show agent's textual responses on it.
+### Behaviour Generator
+The [Behaviour Generator](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/behaviours/BehaviourToGui.java)
 ### Information State Inspector
-[IS Inspector](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/utils)
+The [IS Inspector](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/utils) shows the current IS on a GUI screen. This can be used for debugging your system. 
+
+This is implemented using a Singleton pattern (making sure only one instance of the GUI exists), making it very similar in its implementation to the GUI Manager. Therefore it will not be discussed further here.
+
 ### Other Functionality
-Some functionality is not described in this example. You can use.... TODO
+Some functionality is not described in this example. The Example Managers do not use Functions nor set the IS at when loading a manager.
