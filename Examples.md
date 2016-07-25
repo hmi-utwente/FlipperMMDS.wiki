@@ -35,6 +35,8 @@ The class element is an optional element that should be used for custom manager 
 Each class can receive several parameters. They are used as "name"/"value" pairs. An additional optional `path="true"` (default false) can be given to resolve paths relative to the file.
 
 Additionally parameterarray can be used to give an array or values. Again, this supports the `path="true"` option for relative paths.
+
+The setParams() function found in `Manager` and `DefaultManager` will be called with the defined parameters and arrays.
 ``` xml
 		</class>
 	</manager>
@@ -66,7 +68,7 @@ Behaviours are referenced by the previously mentioned Flipper templates. For Fli
 			<function classname="example.fake.ExampleFunctionsContinued" />		
 		</functions>
 ```
-Similar to the behaviours Functions referenced in the Flipper templates should be specifically as well. Again the `modules/` folder is perfect for it.
+Similar to the behaviours Functions referenced in the Flipper templates should be specifically as well. Again the `modules/` folder is perfect for its jars.
 ``` xml
 	</manager>
 
@@ -77,7 +79,7 @@ Similar to the behaviours Functions referenced in the Flipper templates should b
 			<state name="$my.state" value="exampleValue" override="true"/>
 		</informationstate>
 ```
-You are able to set some states in the informationstate. If this value already exists it is not overriden unless `override=true` is set.
+You are able to set some states in the information state (IS). If this value already exists in the IS it is not overridden unless `override=true` is set.
 ``` xml
 	</manager>
 </managers>
