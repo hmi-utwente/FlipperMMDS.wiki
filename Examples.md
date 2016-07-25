@@ -73,6 +73,12 @@ Similar to the behaviours Functions referenced in the Flipper templates should b
 	<manager id="004" name="IS Inspector" interval="1000">
 		<class classname="eu.aria.dialogue.managers.utils.ISInspector">
 		</class>
+		<informationstate>
+			<state name="$my.state" value="exampleValue" override="true"/>
+		</informationstate>
+```
+You are able to set some states in the informationstate. If this value already exists it is not overriden unless `override=true` is set.
+``` xml
 	</manager>
 </managers>
 ```
