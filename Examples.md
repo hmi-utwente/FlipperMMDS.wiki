@@ -50,14 +50,24 @@ Templates define one or several Flipper templates that this manager will run on 
 			<behaviour classname="eu.aria.dialogue.behaviours.BehaviourToGui" />
                 </behaviours>
 ``` 
-Behaviours are referenced by the previously mentioned Flipper templates. For FlipperMMDS they should implement the `ManagableBehaviourClass` interface. Flipper Behaviours are used to generate behaviour to be displayed by the agent. Like templates you can have several of these. 
+Behaviours are referenced by the previously mentioned Flipper templates. For FlipperMMDS they should implement the `ManagableBehaviourClass` interface. Flipper Behaviours are used to generate behaviour to be displayed by the agent. Like templates you can have several of these. You should put them in the `modules/` folder.
 ``` xml
 
 	</manager>
 
 	<manager id="003" name="GuiManager" interval="50">
 		<class classname="eu.aria.dialogue.managers.GuiManager">
-		</class>		
+		</class>
+		<templates>
+			<template path="../templates/fake_example.xml" />		
+		</templates>
+		<functions>
+			<function classname="example.fake.ExampleFunctions" />		
+			<function classname="example.fake.ExampleFunctionsContinued" />		
+		</functions>
+```
+Similar to the behaviours Functions referenced in the Flipper templates should be specifically as well. Again the `modules/` folder is perfect for it.
+``` xml
 	</manager>
 
 	<manager id="004" name="IS Inspector" interval="1000">
