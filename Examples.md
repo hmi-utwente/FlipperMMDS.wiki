@@ -2,7 +2,7 @@
 This document shows a basic example as currently is found on the main branch (but its location is subject to change).
 
 ## ExampleManagers
-An [example managers project](https://github.com/hmi-flipper/FlipperMMDS/tree/master/ExampleManagers) that shows the all basic features and all used by the MMDS. It is based off an ARIA-VALUSPA project as developed at University of Nottingham by Andry Chowanda and Manon Plagnol.
+An [example managers project](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers) that shows the all basic features and all used by the MMDS. It is based off an ARIA-VALUSPA project as developed at University of Nottingham by Andry Chowanda and Manon Plagnol.
 
 ### Overview
 The example shows three different inspectors 
