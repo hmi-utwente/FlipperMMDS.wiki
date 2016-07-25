@@ -5,7 +5,7 @@ This document shows a basic example as currently is found on the main branch (bu
 An [example managers project](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers) that shows the all basic features and all used by the MMDS. It is based off an ARIA-VALUSPA project as developed at University of Nottingham by Andry Chowanda and Manon Plagnol.
 
 ### Overview
-To use FlipperMMDS you can used the pre-compiled sources and the `run.bat` file  (no Linux run.sh available yet).
+To use FlipperMMDS you can used the pre-compiled sources and the `run.bat` file (no Linux run.sh available yet). The binary and its sources can be found [here](https://github.com/hmi-utwente/FlipperMMDS/releases/tag/v0.0.1).
 
 By default this will load all managers defined in the `config/` folder. Also make sure all custom managers are put `modules/` and their (non-Flipper and non-FlipperMMDS) dependencies in `modules/lib`.
 
