@@ -8,25 +8,51 @@ An [example managers project](https://github.com/hmi-utwente/FlipperMMDS/tree/ma
 To use FlipperMMDS you can used the pre-compiled sources and the `run.bat` file (no Linux run.sh available yet). The binary and its sources can be found [here](https://github.com/hmi-utwente/FlipperMMDS/releases/tag/v0.0.1).
 
 By default this will load all managers defined in the `config/` folder. Also make sure all custom managers are put `modules/` and their (non-Flipper and non-FlipperMMDS) dependencies in `modules/lib`.
+Additional recommended folders are 'data/' and 'templates/' for storing data files and Flipper templates respectively.
 
-```
+The (slightly modified) configuration as found in v.0.0.1 can be found below, with additional comments. References are made to a `Manager` implementation, to explain the relation of the XML and the actual code that is being executed.
+``` xml
 <managers>
 	<manager id="001" name="IntentManager" interval="50">
+```
+Each manager has an interval. This is the interval in milliseconds at which all the manager's Flipper templates are processed and its `process()` function is called. The id is a unique required string, name is an optional non-unique descriptive name for the manager entry.
+``` xml
 		<class classname="eu.aria.dialogue.managers.IntentManager">
+```
+The class element is an optional element that should be used for custom manager implementations. (implementing `Manager` or most often, extending `DefaultManager`). Provide the classname and make sure the `.jar` containing its definition is added to the `modules/` folder and its dependencies in the `modules\lib` folder. 
+``` xml
 			<parameter name="rules_path" path="true" value="../data/rules.xml"/>
 			<parameter name="stopwords_path" path="true" value="../data/stopwords.txt"/>
 			<parameter name="synonyms_path" path="true" value="../data/synonyms.txt"/>
 			<parameter name="pos_model_path" path="true" value="../data/english-left3words-distsim.tagger"/>
+			<parameter name=""user_utterance_is_path" value="$userstates.utterance"/>
+			<parameterarray name="example_parameterarray"> 
+				<item value="risotto"/>
+				<item value="pizza"/>
+				<item path="true" value="../relative/path/example"/>
+			</parameterarray>
+```
+Each class can receive several parameters. They are used as "name"/"value" pairs. An additional optional `path="true"` (default false) can be given to resolve paths relative to the file.
+
+Additionally parameterarray can be used to give an array or values. Again, this supports the `path="true"` option for relative paths.
+``` xml
 		</class>
 	</manager>
 
 	<manager id="002" name="BehaviourGenerator" interval="100">
-		<behaviours>
-			<behaviour classname="eu.aria.dialogue.behaviours.BehaviourToGui" />
-                </behaviours>
 		<templates>
 			<template path="../templates/responses.xml" />		
 		</templates>
+```
+Templates define one or several Flipper templates that this manager will run on the defined interval basis. This is an easy way to provide functionality without creating a custom `Manager` implementation (and declaring it in a `class` element)
+``` xml
+		<behaviours>
+			<behaviour classname="eu.aria.dialogue.behaviours.BehaviourToGui" />
+                </behaviours>
+``` 
+Behaviours are referenced by the previously mentioned Flipper templates. For FlipperMMDS they should implement the `ManagableBehaviourClass` interface. Flipper Behaviours are used to generate behaviour to be displayed by the agent. Like templates you can have several of these. 
+``` xml
+
 	</manager>
 
 	<manager id="003" name="GuiManager" interval="50">
