@@ -126,7 +126,7 @@ Below a skeleton of the IntentManager implementation can be found. This should e
 ```
 ## Custom Function Implementation
 
-A function should implement a ManagableFunction with the Manager getManager(); and setManager(Manager manager); functions. This allows the function to retrieve (and alter) some Manager settings (such as the IS and interval). 
+A function should implement a `ManagableFunction` with the `Manager getManager()` and `setManager(Manager manager)` functions. This allows the function to retrieve (and alter) some Manager settings (such as the IS and interval). 
 
 ## Custom Behaviour Implementation
-A function should implement a ManagableBehaviourClass with the Manager getManager(); and setManager(Manager manager); functions. This allows the Behaviour to retrieve (and alter) some Manager settings (such as the IS and interval).
+A function should implement a `ManagableBehaviourClass` with the `Manager getManager()` and `setManager(Manager manager)` functions. This allows the behaviour class to retrieve (and alter) some Manager settings (such as the IS and interval).
