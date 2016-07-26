@@ -15,6 +15,20 @@ All managers share a single Information State, but have their own Flipper templa
 
 ![Simple MMDS Example](https://raw.githubusercontent.com/hmi-utwente/FlipperMMDS/gh-pages/MMDS%20Example.png)
 
-### Documentation
+## Using the MMDS
+To use the MMDS it is recommended to download the binary (at the time of writing [v0.0.1](https://github.com/hmi-utwente/FlipperMMDS/releases/tag/v0.0.1) is the latest).
+
+It has the following filestructure:
+`config/`* This folder contains all manager configuration files
+`data/` This folder contains data files as referred to in the config files
+`lib/`* This folder contains the libraries the main jar depends on
+`modules/`* The modules the as referred to in the config files
+`templates/` The Flipper templates as referred to in the config files
+`FlipperMMDS.jar` The main jar file
+`run.bat` This load the main jar and all manager module jars and their libraries
+
+The folders marked with an * can be changed in the `run.bat`. The rest is defined in the config files.
+
+### Extending the MMDS
 No documentation for implementing a MMDS is currently available. However a good understanding can be obtained by checking the [Examples page](examples).
 
