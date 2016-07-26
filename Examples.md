@@ -102,6 +102,7 @@ This is implemented using a Singleton pattern (making sure only one instance of 
 Some functionality is not described in this example. The Example Managers do not use Functions nor set the IS at when loading a manager.
 
 ## Custom Manager Implementation
+Below a skeleton of the IntentManager implementation can be found. This should explain several references made earlier on this page to functions and other functionality.
 ``` java
  public class IntentManager extends DefaultManager {
        
