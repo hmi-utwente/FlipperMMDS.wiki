@@ -1,6 +1,6 @@
 # Manual
 ## Flipper and the MMDS
-Flipper is a Information State (IS) based Dialogue Manager (DM) it provides a tree with variables which represent the dialogue state (see fig. 1). This DM will tell an agent what behaviour to display in what situation.
+Flipper is a Information State (IS) based Dialogue Manager (DM) it provides a tree with variables which represent the dialogue state (see fig. 1). This DM will tell a virtual agent what behaviour to display in what situation.
 
 ### Maintaining Information State
 In Flipper the IS is read and modified through templates. A set of preconditions must be met (e.g. the variable $userstate.intention equals greeting) to change the state of the variables (e.g. set $agent.intention = "return_greeting"). In addition to modifying the IS behaviour must be displayed in order to provide feedback to the user. This is done by calling java functions, which can be hooked up to an avatar.
