@@ -25,7 +25,7 @@ The class element is an optional element that should be used for custom manager 
 			<parameter name="stopwords_path" path="true" value="../data/stopwords.txt"/>
 			<parameter name="synonyms_path" path="true" value="../data/synonyms.txt"/>
 			<parameter name="pos_model_path" path="true" value="../data/english-left3words-distsim.tagger"/>
-			<parameter name=""user_utterance_is_path" value="$userstates.utterance"/>
+			<parameter name="user_utterance_is_path" value="$userstates.utterance"/>
 			<parameterarray name="example_parameterarray"> 
 				<item value="risotto"/>
 				<item value="pizza"/>
@@ -68,7 +68,7 @@ Behaviours are referenced by the previously mentioned Flipper templates. For Fli
 			<function classname="example.fake.ExampleFunctionsContinued" />		
 		</functions>
 ```
-Similar to the behaviours Functions referenced in the Flipper templates should be specifically as well. It should implement the `ManagableFunction` interface. Again the `modules/` folder is perfect for its jars.
+Similar to the Behaviours, Functions referenced in the Flipper templates should be specified as well. It should implement the `ManagableFunction` interface. Again the `modules/` folder is perfect for its jars.
 ``` xml
 	</manager>
 
@@ -92,14 +92,11 @@ In short (we are not too going to deep into the implementation of its functional
 ### GUI Manager 
 The [Gui Manager](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/GuiManager.java) creates a GUI that allows the user to type text and change emotions using sliders. It instantiates a [GUI](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/gui/) using a Singleton pattern. This allows the Behaviour Generator to retrieve the same GUI and show agent's textual responses on it.
 ### Behaviour Generator
-The [Behaviour Generator](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/behaviours/BehaviourToGui.java) implents the ManagableBehaviourClass to send agent behaviours to the GUI (Behaviour to GUI). This is done following Flipper templates which call the behaviour as defined in its class.
+The [Behaviour Generator](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/behaviours/BehaviourToGui.java) implements the ManagableBehaviourClass to send agent behaviours to the GUI (Behaviour to GUI). This is done following Flipper templates which call the behaviour as defined in its class.
 ### Information State Inspector
 The [IS Inspector](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/utils) shows the current IS on a GUI screen. This can be used for debugging your system. 
 
 This is implemented using a Singleton pattern (making sure only one instance of the GUI exists), making it very similar in its implementation to the GUI Manager. Therefore it will not be discussed further here.
-
-### Other Functionality
-Some functionality is not described in this example. The Example Managers do not use Functions nor set the IS at when loading a manager.
 
 ## Custom Manager Implementation
 Below a skeleton of the IntentManager implementation can be found. This should explain several references made earlier on this page to functions and other functionality.
