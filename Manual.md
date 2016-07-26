@@ -13,6 +13,8 @@ An advanced system should be able to recognize and display a broad range of beha
 All managers share a single Information State, but have their own Flipper templates and other functionality to read and modify the IS and generate different behaviours. This is done on an interval basis to enable managers to run in parallel.
 (see fig. 1)
 
+![Simple MMDS Example](https://raw.githubusercontent.com/hmi-utwente/FlipperMMDS/gh-pages/MMDS%20Example.png)
+
 ### Documentation
 No documentation for implementing a MMDS is currently available. However a good understanding can be obtained by checking the [Examples page](examples).
 
