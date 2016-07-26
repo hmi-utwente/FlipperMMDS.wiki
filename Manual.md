@@ -18,7 +18,7 @@ All managers share a single Information State, but have their own Flipper templa
 ## Using the MMDS
 To use the MMDS it is recommended to download the binary (at the time of writing [v0.0.1](https://github.com/hmi-utwente/FlipperMMDS/releases/tag/v0.0.1) is the latest).
 
-It has the following filestructure:
+It has the following filestructure:  
 `config/`* This folder contains all manager configuration files  
 `data/` This folder contains data files as referred to in the config files  
 `lib/`* This folder contains the libraries the main jar depends on  
