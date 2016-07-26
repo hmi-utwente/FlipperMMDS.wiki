@@ -4,7 +4,7 @@ This document shows a basic example as currently is found on the main branch (bu
 ## ExampleManagers
 An [example managers project](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers) that shows the all basic features and all used by the MMDS. It is based off an ARIA-VALUSPA project as developed at University of Nottingham by Andry Chowanda and Manon Plagnol.
 
-### Overview
+## Overview
 To use FlipperMMDS you can used the pre-compiled sources and the `run.bat` file (no Linux run.sh available yet). The binary and its sources can be found [here](https://github.com/hmi-utwente/FlipperMMDS/releases/tag/v0.0.1).
 
 By default this will load all managers defined in the `config/` folder. Also make sure all custom managers are put `modules/` and their (non-Flipper and non-FlipperMMDS) dependencies in `modules/lib`.
@@ -84,7 +84,7 @@ You are able to set some states in the information state (IS). If this value alr
 	</manager>
 </managers>
 ```
-
+## Example Modules
 ### Intent Manager 
 The [Intent Manager](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/IntentManager.java) converts spoken text into a user intent.
 
@@ -92,7 +92,7 @@ In short (we are not too going to deep into the implementation of its functional
 ### GUI Manager 
 The [Gui Manager](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/GuiManager.java) creates a GUI that allows the user to type text and change emotions using sliders. It instantiates a [GUI](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/gui/) using a Singleton pattern. This allows the Behaviour Generator to retrieve the same GUI and show agent's textual responses on it.
 ### Behaviour Generator
-The [Behaviour Generator](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/behaviours/BehaviourToGui.java)
+The [Behaviour Generator](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/behaviours/BehaviourToGui.java) implents the ManagableBehaviourClass to send agent behaviours to the GUI (Behaviour to GUI). This is done following Flipper templates which call the behaviour as defined in its class.
 ### Information State Inspector
 The [IS Inspector](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers/ExampleManagers/src/eu/aria/dialogue/managers/utils) shows the current IS on a GUI screen. This can be used for debugging your system. 
 
@@ -100,3 +100,32 @@ This is implemented using a Singleton pattern (making sure only one instance of 
 
 ### Other Functionality
 Some functionality is not described in this example. The Example Managers do not use Functions nor set the IS at when loading a manager.
+
+## Custom Manager Implementation
+``` java
+ public class IntentManager extends DefaultManager {
+       
+    public IntentManager(DefaultRecord is) {
+        super(is);
+        interval = 50; //fast default interval
+    }
+    
+    @Override
+    public void setParams(Map<String, String> params, Map<String, String[]> paramList){
+        // This function is called during startup. This can be used to set some settings in the Manager.
+    }    
+    
+    
+    @Override
+    public void process() {
+        super.process();   //super.process() updates the time and running the Flipper Templates.
+        // This function is called every 50 ms by default, or what was defined in the config file
+    }
+ }
+```
+## Custom Function Implementation
+
+A function should implement a ManagableFunction with the Manager getManager(); and setManager(Manager manager); functions. This allows the function to retrieve (and alter) some Manager settings (such as the IS and interval). 
+
+## Custom Behaviour Implementation
+A function should implement a ManagableBehaviourClass with the Manager getManager(); and setManager(Manager manager); functions. This allows the Behaviour to retrieve (and alter) some Manager settings (such as the IS and interval).
