@@ -2,12 +2,12 @@
 This document shows a basic example as currently is found on the main branch (but its location is subject to change).
 
 ## ExampleManagers
-An [example managers project](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers) that shows the all basic features and all used by the MMDS. It is based off an ARIA-VALUSPA project as developed at University of Nottingham by Andry Chowanda and Manon Plagnol.
+An [example managers project](https://github.com/hmi-utwente/FlipperMMDS/tree/master/ExampleManagers) that shows all the basic features used by the MMDS. It is based off a dialogue management system from the [ARIA-VALUSPA](http://aria-agent.eu) project as developed at University of Nottingham by Andry Chowanda and Manon Plagnol.
 
 ## Overview
 To use FlipperMMDS you can used the pre-compiled sources and the `run.bat` file (no Linux run.sh available yet). The binary and its sources can be found [here](https://github.com/hmi-utwente/FlipperMMDS/releases/tag/v0.0.1).
 
-By default this will load all managers defined in the `config/` folder. Also make sure all custom managers are put `modules/` and their (non-Flipper and non-FlipperMMDS) dependencies in `modules/lib`.
+By default this will load all managers defined in the `config/` folder. Also make sure all custom managers are put into `modules/` and their (non-Flipper and non-FlipperMMDS) dependencies in `modules/lib`.
 Additional recommended folders are 'data/' and 'templates/' for storing data files and Flipper templates respectively.
 
 The (slightly modified) configuration as found in v.0.0.1 can be found below, with additional comments. References are made to a `Manager` implementation, to explain the relation of the XML and the actual code that is being executed.
