@@ -1,0 +1,1 @@
+No manual is currently available. However a good understanding can be obtained by checking the [Examples page](examples).
